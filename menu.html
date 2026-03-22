@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Ăn Vặt - Morri Homestay</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/menu.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#FAFAFA',
+                            card: '#FFFFFF',
+                            dark: '#27272A',
+                            muted: '#71717A',
+                            gold: '#C49B55', // Màu vàng đồng Logo     
+                            goldLight: '#F5DBA7',// Màu vàng kem Logo
+                            border: '#E5E7EB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-brand-bg text-brand-dark font-sans antialiased selection:bg-brand-goldLight selection:text-brand-dark overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-40 transition-all duration-300 backdrop-blur-md bg-white/90 border-b border-gray-100 shadow-sm"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-3xl font-bold tracking-wider text-brand-dark">
+                        M<span class="italic font-normal">R</span><span class="text-brand-gold">.</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html"
+                        class="text-sm font-semibold text-brand-muted hover:text-brand-gold transition"><i
+                            data-lucide="arrow-left" class="w-4 h-4 inline-block mb-0.5"></i> Về Trang chủ</a>
+                    <a href="index.html#bang-gia"
+                        class="text-sm font-semibold text-brand-dark hover:text-brand-gold transition">Phòng & Giá</a>
+                    <a href="tel:0378672713"
+                        class="px-6 py-2.5 bg-brand-dark text-white text-sm font-bold rounded-full hover:bg-brand-gold transition duration-300 shadow-md">Đặt
+                        phòng ngay</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <a href="index.html"
+                        class="text-brand-dark hover:text-brand-gold font-semibold text-sm flex items-center gap-1 bg-gray-100 px-3 py-1.5 rounded-full">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER MENU -->
+    <section class="pt-32 pb-12 bg-white relative overflow-hidden border-b border-brand-border">
+        <div
+            class="absolute top-0 right-0 w-64 h-64 bg-brand-goldLight rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-48 h-48 bg-brand-gold rounded-full blur-3xl opacity-10 translate-y-1/2 -translate-x-1/2">
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-goldLight/50 border border-brand-gold/30 text-brand-gold font-bold text-sm uppercase tracking-widest mb-6 shadow-sm">
+                <i data-lucide="store" class="w-4 h-4"></i> Trạm Tiếp Tế Morri
+            </div>
+            <h1 class="font-serif text-4xl md:text-6xl font-bold text-brand-dark mb-4 leading-tight">Nhâm nhi trọn vẹn
+                <br><span class="italic text-brand-gold">Không lo rỗng bụng</span>
+            </h1>
+            <p class="text-brand-muted text-lg max-w-2xl mx-auto mb-8">
+                Tự phục vụ ngay tại kệ. Khách thương cứ lấy đồ dùng thoải mái, khi về quét QR thanh toán hoặc gửi tiền
+                mặt trên bàn là được nè!
+            </p>
+        </div>
+    </section>
+
+    <!-- COMBO KHUYẾN MÃI (UPSELL) -->
+    <section class="py-16 bg-brand-bg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 mb-8">
+                <i data-lucide="flame" class="w-7 h-7 text-red-500 animate-pulse"></i>
+                <h2 class="font-serif text-2xl md:text-4xl font-bold text-brand-dark">Combo "Cứu Đói" (Mua là lời)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Combo 1 -->
+                <div
+                    class="bg-white rounded-[2rem] p-6 soft-shadow border-2 border-brand-gold/20 hover:border-brand-gold transition duration-300 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-24 h-24 bg-brand-goldLight rounded-full opacity-50 group-hover:scale-150 transition duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="text-4xl mb-4 transform group-hover:scale-110 transition duration-300 origin-left">
+                            🍿🥤</div>
+                        <h3 class="font-bold text-2xl text-brand-dark mb-1">Combo Cày Phim</h3>
+                        <p class="text-sm text-brand-muted mb-4 h-10">2 Gói Snack + 2 Nước ngọt/Nước suối</p>
+                        <div class="flex items-end gap-3">
+                            <span class="text-3xl font-black text-brand-gold">50K</span>
+                            <span class="text-sm text-gray-400 line-through mb-1.5">60K</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Combo 2 -->
+                <div
+                    class="bg-white rounded-[2rem] p-6 soft-shadow border-2 border-brand-gold hover:border-brand-gold transition duration-300 relative overflow-hidden group scale-100 md:scale-105 z-10 shadow-[0_10px_30px_rgba(196,155,85,0.2)]">
+                    <div
+                        class="absolute top-0 right-0 bg-brand-gold text-white text-[10px] font-black uppercase tracking-wider px-4 py-1.5 rounded-bl-2xl">
+                        Best Seller</div>
+                    <div
+                        class="absolute -right-4 -bottom-4 w-32 h-32 bg-brand-goldLight rounded-full opacity-30 group-hover:scale-150 transition duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="text-5xl mb-4 transform group-hover:scale-110 transition duration-300 origin-left">
+                            🍜🍻</div>
+                        <h3 class="font-bold text-2xl text-brand-dark mb-1">Combo Đêm Khuya</h3>
+                        <p class="text-sm text-brand-muted mb-4 h-10">2 Mì hộp lớn + 2 Bia/Nước ngọt</p>
+                        <div class="flex items-end gap-3">
+                            <span class="text-4xl font-black text-brand-gold">89K</span>
+                            <span class="text-sm text-gray-400 line-through mb-2">100K</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Combo 3 -->
+                <div
+                    class="bg-white rounded-[2rem] p-6 soft-shadow border-2 border-brand-gold/20 hover:border-brand-gold transition duration-300 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-24 h-24 bg-brand-goldLight rounded-full opacity-50 group-hover:scale-150 transition duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="text-4xl mb-4 transform group-hover:scale-110 transition duration-300 origin-left">
+                            🍾🥓</div>
+                        <h3 class="font-bold text-2xl text-brand-dark mb-1">Combo Chill Phết</h3>
+                        <p class="text-sm text-brand-muted mb-4 h-10">2 Chai Soju + 2 Gói Snack</p>
+                        <div class="flex items-end gap-3">
+                            <span class="text-3xl font-black text-brand-gold">165K</span>
+                            <span class="text-sm text-gray-400 line-through mb-1.5">180K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BẢNG GIÁ LẺ (VUỐT NGANG) -->
+    <section class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark">Chọn món lẻ nha 🛒</h2>
+                <div
+                    class="hidden md:flex text-sm font-bold text-brand-gold items-center gap-1 bg-brand-goldLight/40 px-4 py-2 rounded-full border border-brand-gold/20">
+                    Kéo sang ngang để xem thêm 👉
+                </div>
+            </div>
+
+            <!-- DANH MỤC 1: BÁNH SNACK -->
+            <div class="mb-14 border-b border-gray-100 pb-10">
+                <h3 class="flex items-center gap-2 font-bold text-xl uppercase tracking-wider text-brand-dark mb-4">
+                    <span class="bg-brand-goldLight/50 p-2 rounded-xl text-brand-gold"><i data-lucide="pizza"
+                            class="w-6 h-6"></i></span> Snack & Đồ Ăn Vặt
+                </h3>
+
+                <!-- Slider Container -->
+                <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 pb-4 pt-2 px-1">
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white">
+                                <!-- Hình ảnh minh họa (có thể thay bằng ảnh thật sau) -->
+                                <img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?q=80&w=2070&auto=format&fit=crop"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    alt="Snack O'Star">
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Snack O'Star</h5>
+                                <div class="font-black text-lg text-brand-gold">15K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white">
+                                <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?q=80&w=1974&auto=format&fit=crop"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    alt="Snack Swing">
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Snack Swing</h5>
+                                <div class="font-black text-lg text-brand-gold">15K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white p-4">
+                                <!-- Dùng placeholder ngộ nghĩnh nếu chưa có ảnh -->
+                                <div class="w-full h-full flex justify-center items-center text-4xl">🍿</div>
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Đậu phộng / Poca</h5>
+                                <div class="font-black text-lg text-brand-gold">15K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DANH MỤC 2: MÌ ĂN LIỀN -->
+            <div class="mb-14 border-b border-gray-100 pb-10">
+                <h3 class="flex items-center gap-2 font-bold text-xl uppercase tracking-wider text-brand-dark mb-4">
+                    <span class="bg-brand-goldLight/50 p-2 rounded-xl text-brand-gold"><i data-lucide="soup"
+                            class="w-6 h-6"></i></span> Cứu Đói Đêm Khuya
+                </h3>
+
+                <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 pb-4 pt-2 px-1">
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white">
+                                <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?q=80&w=2070&auto=format&fit=crop"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    alt="Mì Ly">
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Mì Ly Hiện Đại</h5>
+                                <div class="font-black text-lg text-brand-gold">15K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white">
+                                <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?q=80&w=2187&auto=format&fit=crop"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    alt="Mì Hộp">
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Mì Hộp (Omachi...)</h5>
+                                <div class="font-black text-lg text-brand-gold">25K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DANH MỤC 3: NƯỚC GIẢI KHÁT & BIA -->
+            <div class="mb-14 border-b border-gray-100 pb-10">
+                <h3 class="flex items-center gap-2 font-bold text-xl uppercase tracking-wider text-brand-dark mb-4">
+                    <span class="bg-brand-goldLight/50 p-2 rounded-xl text-brand-gold"><i data-lucide="cup-soda"
+                            class="w-6 h-6"></i></span> Giải Khát & Lai Rai
+                </h3>
+
+                <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 pb-4 pt-2 px-1">
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white">
+                                <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=2026&auto=format&fit=crop"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    alt="Nước Ngọt">
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Nước Ngọt (Lon)</h5>
+                                <div class="font-black text-lg text-brand-gold">15K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white">
+                                <img src="https://images.unsplash.com/photo-1614316346936-39ce9cbaf8b5?q=80&w=1974&auto=format&fit=crop"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    alt="Bia">
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Bia Tiger / Heineken</h5>
+                                <div class="font-black text-lg text-brand-gold">25K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white p-4">
+                                <div class="w-full h-full flex justify-center items-center text-4xl">💧</div>
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Nước Suối</h5>
+                                <div class="font-black text-lg text-brand-gold">10K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DANH MỤC 4: RƯỢU SOJU -->
+            <div class="mb-10">
+                <h3 class="flex items-center gap-2 font-bold text-xl uppercase tracking-wider text-brand-dark mb-4">
+                    <span class="bg-brand-goldLight/50 p-2 rounded-xl text-brand-gold"><i data-lucide="wine"
+                            class="w-6 h-6"></i></span> Chill Phết (Soju)
+                </h3>
+
+                <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 pb-4 pt-2 px-1">
+
+                    <div class="flex-none w-[160px] snap-start group cursor-pointer">
+                        <div
+                            class="bg-brand-bg p-2.5 rounded-[1.5rem] soft-shadow border border-brand-border group-hover:border-brand-gold/50 transition-all duration-300 transform group-hover:-translate-y-2">
+                            <div class="h-32 rounded-[1rem] overflow-hidden relative mb-3 bg-white">
+                                <img src="https://images.unsplash.com/photo-1588698188151-5aa6cf7a9f78?q=80&w=1934&auto=format&fit=crop"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    alt="Soju">
+                                <div
+                                    class="absolute top-2 left-2 bg-brand-gold text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                    Trái cây</div>
+                            </div>
+                            <div class="px-1 pb-1 text-center">
+                                <h5 class="font-bold text-brand-dark text-sm mb-1 truncate">Soju Các Vị</h5>
+                                <div class="font-black text-lg text-brand-gold">75K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Box Hướng Dẫn Thanh Toán -->
+            <div
+                class="mt-20 bg-brand-goldLight/20 rounded-[2rem] p-8 border border-brand-gold/30 soft-shadow text-center max-w-3xl mx-auto">
+                <div
+                    class="w-16 h-16 mx-auto bg-white border border-brand-gold text-brand-gold rounded-full flex items-center justify-center mb-4 shadow-inner">
+                    <i data-lucide="qr-code" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-serif font-bold text-brand-dark text-2xl mb-3">Thanh toán siêu dễ dàng</h4>
+                <p class="text-brand-muted leading-relaxed">
+                    Bạn cứ việc lấy đồ ăn thức uống trên kệ tủ hoặc trong tủ lạnh. Khi check-out trả phòng, bạn có thể
+                    <strong>quét mã QR dán trên kệ</strong> để chuyển khoản, hoặc gửi tiền mặt lại trên bàn cho cô dọn
+                    phòng là xong nhé!
+                </p>
+                <div
+                    class="mt-6 inline-block bg-brand-gold text-white px-6 py-2 rounded-full text-sm font-bold tracking-widest uppercase shadow-md">
+                    Cảm ơn bạn đã trung thực! 💖
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER NHỎ -->
+    <footer class="bg-brand-dark py-8 text-center border-t border-gray-800">
+        <a href="index.html" class="font-serif text-3xl font-bold tracking-wider text-white mb-2 block">
+            M<span class="italic font-normal text-gray-300">R</span><span class="text-brand-gold">.</span>
+        </a>
+        <p class="text-gray-500 text-sm">Trạm trú ẩn riêng tư Sài Gòn &copy; 2024</p>
+    </footer>
+
+    <!-- SCRIPT TỔNG HỢP -->
+    <script src="js/main.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+
+</html>

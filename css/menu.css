@@ -1,0 +1,15 @@
+/* ============================================
+   MENU PAGE SPECIFIC STYLES
+   ============================================ */
+
+@import "./main.css";
+
+/* Scrollbar color for menu (bronze) */
+::-webkit-scrollbar-thumb {
+  background: #c49b55;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a07f43;
+}

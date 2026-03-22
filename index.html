@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morri Homestay - Trạm Trú Ẩn Riêng Tư</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/index.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#FAFAFA',       // Nền xám cực nhẹ
+                            card: '#FFFFFF',     // Nền thẻ trắng tinh
+                            dark: '#27272A',     // Chữ đen xám
+                            muted: '#71717A',    // Chữ xám phụ
+                            gold: '#D97706',     // Vàng cam ấm
+                            goldLight: '#FEF3C7',// Vàng nhạt pastel
+                            border: '#E5E7EB',   // Viền
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-bg text-brand-dark font-sans antialiased selection:bg-brand-goldLight selection:text-brand-dark">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-white/90 border-b border-gray-100 shadow-sm"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-3xl font-bold tracking-wider text-brand-dark">
+                        M<span class="italic font-normal">R</span><span class="text-brand-gold">.</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#gioi-thieu"
+                        class="text-sm font-medium text-brand-dark hover:text-brand-gold transition">Giới thiệu</a>
+                    <a href="#bang-gia"
+                        class="text-sm font-medium text-brand-dark hover:text-brand-gold transition">Phòng & Giá</a>
+                    <a href="#huong-dan"
+                        class="text-sm font-medium text-brand-dark hover:text-brand-gold transition">Hướng dẫn</a>
+                    <a href="#lien-he"
+                        class="px-6 py-2.5 bg-brand-gold text-white text-sm font-bold rounded-full hover:bg-amber-700 transition duration-300 shadow-md">Đặt
+                        phòng ngay</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-gold focus:outline-none">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center">
+                <a href="#gioi-thieu"
+                    class="block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-goldLight hover:text-brand-gold rounded-lg transition">Giới
+                    thiệu</a>
+                <a href="#bang-gia"
+                    class="block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-goldLight hover:text-brand-gold rounded-lg transition">Phòng
+                    & Giá</a>
+                <a href="#huong-dan"
+                    class="block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-goldLight hover:text-brand-gold rounded-lg transition">Hướng
+                    dẫn</a>
+                <a href="#lien-he"
+                    class="block mt-4 mx-4 px-3 py-3 bg-brand-gold text-white text-base font-bold rounded-lg hover:bg-amber-700 transition shadow-md">Đặt
+                    phòng ngay</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO BANNER -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2070&auto=format&fit=crop"
+                alt="Morri Homestay" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <span
+                class="block text-brand-goldLight font-semibold tracking-[0.3em] uppercase text-sm mb-4 animate-[fadeIn_1s_ease-out]">Welcome
+                to</span>
+            <h1
+                class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 drop-shadow-lg">
+                MORRI HOMESTAY<br>
+                <span class="text-3xl md:text-4xl lg:text-5xl font-normal italic text-white/90">Trạm Trú Ẩn Riêng
+                    Tư.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                <strong class="text-brand-goldLight">100% Tự động, 0% Bị làm phiền.</strong><br class="hidden md:block">
+                Nơi bạn đến và đi trong sự tĩnh lặng.
+            </p>
+            <div class="flex justify-center items-center gap-4">
+                <a href="#bang-gia"
+                    class="px-8 py-4 bg-brand-gold text-white font-bold rounded-full hover:bg-amber-700 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_20px_rgba(217,119,6,0.3)] flex items-center gap-2">
+                    XEM PHÒNG & BẢNG GIÁ
+                    <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: GIỚI THIỆU (Insight Story) -->
+    <section id="gioi-thieu" class="py-24 bg-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="w-16 h-1 bg-brand-gold mx-auto mb-8 rounded-full"></div>
+            <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mb-8 leading-tight">Tôn Trọng Sự Riêng
+                Tư <br class="hidden md:block"><span class="italic text-brand-gold">Của Bạn Tuyệt Đối.</span></h2>
+            <p class="text-brand-muted text-lg md:text-xl leading-relaxed">
+                "Giữa Sài Gòn đông đúc, tìm một góc tĩnh lặng cho hai người đôi khi lại là điều xa xỉ. Tại Morri
+                Homestay, chúng tôi hiểu rằng sự riêng tư là đặc quyền cao nhất. Không ánh mắt dò xét, không thủ tục
+                rườm rà. Bạn đến trong yên lặng, tận hưởng không gian của chính mình thông qua hệ thống Booking online &
+                Self check-in 100%. <strong class="text-brand-dark font-medium">Hãy khóa trái cửa lại, và thế giới này
+                    là của riêng bạn.</strong>"
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: 3 LỜI CAM KẾT ĐÁNH TRÚNG TÂM LÝ -->
+    <section class="py-16 bg-brand-bg border-t border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Tính năng 1 -->
+                <div
+                    class="flex flex-col items-center text-center p-6 bg-white rounded-3xl soft-shadow border border-brand-border hover:-translate-y-2 transition duration-300">
+                    <div
+                        class="w-16 h-16 bg-brand-goldLight text-brand-gold rounded-2xl flex items-center justify-center mb-6 rotate-3">
+                        <i data-lucide="user-x" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Không Chạm Mặt Ai</h3>
+                    <p class="text-brand-muted">Self check-in hoàn toàn. Bạn tự nhận mã phòng, không cần qua lễ tân.</p>
+                </div>
+                <!-- Tính năng 2 -->
+                <div
+                    class="flex flex-col items-center text-center p-6 bg-white rounded-3xl soft-shadow border border-brand-border hover:-translate-y-2 transition duration-300">
+                    <div
+                        class="w-16 h-16 bg-brand-goldLight text-brand-gold rounded-2xl flex items-center justify-center mb-6 -rotate-3">
+                        <i data-lucide="clock" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Trạm Sạc Linh Hoạt</h3>
+                    <p class="text-brand-muted">Đa dạng gói thời gian cho bạn làm chủ kế hoạch: Combo 3h, 5h, Qua đêm
+                        hay Full ngày.</p>
+                </div>
+                <!-- Tính năng 3 -->
+                <div
+                    class="flex flex-col items-center text-center p-6 bg-white rounded-3xl soft-shadow border border-brand-border hover:-translate-y-2 transition duration-300">
+                    <div
+                        class="w-16 h-16 bg-brand-goldLight text-brand-gold rounded-2xl flex items-center justify-center mb-6 rotate-3">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Bảo Vệ Túi Tiền</h3>
+                    <p class="text-brand-muted">Cam kết tử tế: Thêm 1h chỉ 60k. Đặc biệt, <strong
+                            class="text-brand-gold">Cuối tuần giá không đổi.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: BẢNG GIÁ & LƯỚT PHÒNG -->
+    <section id="bang-gia" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- TỔNG QUAN KHÁM PHÁ MORRI -->
+            <div class="flex flex-col lg:flex-row gap-12 items-center mb-24">
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2">
+                    <span
+                        class="text-brand-gold font-bold tracking-widest uppercase text-sm mb-4 inline-block px-4 py-1 bg-brand-goldLight rounded-full">Khám
+                        Phá Morri</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mt-2 mb-6 leading-tight">Đâu Là
+                        Trạm Trú Ẩn Bạn Ưa Thích?</h2>
+                    <p class="text-brand-muted text-lg leading-relaxed mb-6">
+                        Hơn cả một chỗ ngả lưng, Morri Homestay mang đến trải nghiệm "trú ẩn" đích thực giữa lòng Sài
+                        Gòn ồn ào. Dù bạn chọn nấp mình trong con hẻm rợp bóng cây tại Phú Nhuận, hay hòa vào nhịp sống
+                        trẻ trung tại Bình Thạnh, một không gian siêu "chill" luôn sẵn sàng chờ đón.
+                    </p>
+                    <p class="text-brand-muted text-lg leading-relaxed mb-8">
+                        Mỗi căn phòng đều được thiết kế tối giản, tone màu ấm áp và trang bị máy chiếu xịn xò hệt như
+                        một rạp phim thu nhỏ. Chỉ cần chốt cửa lại, bật một bộ phim yêu thích, phần còn lại hãy để Morri
+                        lo!
+                    </p>
+                    <div class="flex gap-4">
+                        <div
+                            class="text-center p-4 bg-brand-bg rounded-2xl border border-brand-border flex-1 soft-shadow hover:-translate-y-1 transition duration-300">
+                            <div class="text-2xl font-bold text-brand-gold mb-1">02</div>
+                            <div class="text-xs text-brand-muted uppercase tracking-wider font-semibold">Cơ sở</div>
+                        </div>
+                        <div
+                            class="text-center p-4 bg-brand-bg rounded-2xl border border-brand-border flex-1 soft-shadow hover:-translate-y-1 transition duration-300">
+                            <div class="text-2xl font-bold text-brand-gold mb-1">100%</div>
+                            <div class="text-xs text-brand-muted uppercase tracking-wider font-semibold">Tự động</div>
+                        </div>
+                        <div
+                            class="text-center p-4 bg-brand-bg rounded-2xl border border-brand-border flex-1 soft-shadow hover:-translate-y-1 transition duration-300">
+                            <div class="text-2xl font-bold text-brand-gold mb-1">24/7</div>
+                            <div class="text-xs text-brand-muted uppercase tracking-wider font-semibold">Hỗ trợ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Collage -->
+                <div class="w-full lg:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div
+                            class="col-span-2 h-64 md:h-72 rounded-3xl overflow-hidden soft-shadow group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2070&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                alt="Không gian phòng ngủ ấm cúng">
+                            <div
+                                class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition duration-300">
+                            </div>
+                        </div>
+                        <div class="h-48 rounded-3xl overflow-hidden soft-shadow group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1586882829491-b81178aa622e?q=80&w=2070&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                alt="Trải nghiệm máy chiếu Netflix">
+                            <div
+                                class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition duration-300">
+                            </div>
+                        </div>
+                        <div class="h-48 rounded-3xl overflow-hidden soft-shadow group cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                alt="Góc thư giãn chill">
+                            <div
+                                class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition duration-300">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRẠM 1: BÌNH THẠNH -->
+            <div class="mb-24 relative">
+                <div
+                    class="bg-brand-bg p-6 md:p-10 rounded-3xl border border-brand-border soft-shadow flex flex-col gap-10">
+                    <!-- Text & Bảng giá (Nằm ở trên) -->
+                    <div class="w-full">
+                        <div class="flex flex-col lg:flex-row gap-10 justify-between items-start">
+                            <!-- Cột trái: Thông tin -->
+                            <div class="lg:w-5/12 w-full">
+                                <div class="flex items-center gap-2 text-brand-gold mb-2">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    <span class="text-sm font-bold tracking-widest uppercase">Bình Thạnh</span>
+                                </div>
+                                <h3 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">Kế bên ĐH
+                                    Hồng Bàng</h3>
+                                <p class="text-brand-muted mb-8 text-lg">193/9G Điện Biên Phủ, P15, Q. Bình Thạnh</p>
+                                <a href="tel:0378672713"
+                                    class="hidden lg:inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-dark text-white font-bold rounded-xl hover:bg-brand-gold transition duration-300 shadow-md">
+                                    ĐẶT PHÒNG BÌNH THẠNH <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+
+                            <!-- Cột phải: Bảng giá -->
+                            <div class="lg:w-7/12 w-full">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                        <div class="font-bold text-brand-dark mb-1 text-lg">Combo Ngả Lưng (3h)</div>
+                                        <div class="text-xs text-brand-muted mb-3 font-medium">11h-14h / 17h-20h</div>
+                                        <div class="text-2xl font-bold text-brand-gold">Từ 219K <span
+                                                class="text-sm text-brand-muted font-normal">/ 2 Khách</span></div>
+                                    </div>
+                                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                        <div class="font-bold text-brand-dark mb-1 text-lg">Combo Trú Ẩn (5h)</div>
+                                        <div class="text-xs text-brand-muted mb-3 font-medium">Khung giờ bất kỳ</div>
+                                        <div class="text-2xl font-bold text-brand-gold">Từ 269K <span
+                                                class="text-sm text-brand-muted font-normal">/ 2 Khách</span></div>
+                                    </div>
+                                    <div
+                                        class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm sm:col-span-2">
+                                        <div class="font-bold text-brand-dark mb-1 text-lg">Qua Đêm</div>
+                                        <div class="text-xs text-brand-muted mb-3 font-medium">Khung 21h - 10h sáng hôm
+                                            sau</div>
+                                        <div class="text-2xl font-bold text-brand-gold">Từ 379K <span
+                                                class="text-sm text-brand-muted font-normal">/ 2 Khách</span></div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="bg-brand-goldLight/50 p-4 rounded-xl border border-brand-gold/20 flex gap-3">
+                                    <i data-lucide="info" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+                                    <p class="text-sm text-brand-dark leading-relaxed"><strong
+                                            class="text-brand-gold">Lưu ý:</strong> Phòng Standard (201) và Superior
+                                        (202-206) có sự chênh lệch giá nhẹ. Nhắn Morri để chọn phòng nhé!</p>
+                                </div>
+                                <a href="tel:0378672713"
+                                    class="mt-6 lg:hidden w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-dark text-white font-bold rounded-xl hover:bg-brand-gold transition duration-300 shadow-md">
+                                    ĐẶT PHÒNG BÌNH THẠNH <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lướt Phòng (Nằm hẳn xuống 1 dòng, Vibe GenZ) -->
+                    <div class="w-full overflow-hidden relative pt-6 border-t border-brand-border">
+                        <div class="flex items-center justify-between mb-6 px-2">
+                            <h4 class="font-bold text-brand-dark text-xl flex items-center gap-2">📸 Ngó thử phòng xíu
+                                nè!</h4>
+                            <div
+                                class="text-sm font-bold text-brand-gold flex items-center gap-1 animate-pulse bg-brand-goldLight px-4 py-2 rounded-full">
+                                Vuốt ngang nha 👉
+                            </div>
+                        </div>
+
+                        <!-- Carousel Container -->
+                        <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-6 pb-8 pt-4 px-2">
+                            <!-- Card Phòng Style GenZ / Polaroid -->
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:rotate-2">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1598928636135-d146006ff4be?q=80&w=2070&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 201">
+                                        <div
+                                            class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-brand-dark flex items-center gap-1 shadow-sm">
+                                            🎬 Siêu cuốn
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 201</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-bg text-brand-muted px-3 py-1.5 rounded-xl border border-gray-200">Standard</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:-rotate-1">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1522771731478-44eb10e5c832?q=80&w=2074&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 202">
+                                        <div
+                                            class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-brand-dark flex items-center gap-1 shadow-sm">
+                                            ✨ Cực chill
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 202</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-goldLight/40 text-brand-gold px-3 py-1.5 rounded-xl border border-brand-gold/20">Superior</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:rotate-1">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=2057&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 203">
+                                        <div
+                                            class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-brand-dark flex items-center gap-1 shadow-sm">
+                                            🍕 Rộng rãi
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 203</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-goldLight/40 text-brand-gold px-3 py-1.5 rounded-xl border border-brand-gold/20">Superior</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:-rotate-2">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1536349788264-1cb81844b204?q=80&w=2070&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 204">
+                                        <div
+                                            class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-brand-dark flex items-center gap-1 shadow-sm">
+                                            🧸 Tone ấm
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 204</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-goldLight/40 text-brand-gold px-3 py-1.5 rounded-xl border border-brand-gold/20">Superior</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:rotate-1">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=2080&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 205-206">
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 205, 206</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-goldLight/40 text-brand-gold px-3 py-1.5 rounded-xl border border-brand-gold/20">Superior</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRẠM 2: PHÚ NHUẬN -->
+            <div class="mb-10 relative">
+                <div
+                    class="bg-brand-bg p-6 md:p-10 rounded-3xl border border-brand-border soft-shadow flex flex-col gap-10">
+                    <!-- Text & Bảng giá (Nằm ở trên) -->
+                    <div class="w-full">
+                        <div class="flex flex-col lg:flex-row gap-10 justify-between items-start">
+                            <!-- Cột trái: Thông tin -->
+                            <div class="lg:w-5/12 w-full">
+                                <div class="flex items-center gap-2 text-brand-gold mb-2">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    <span class="text-sm font-bold tracking-widest uppercase">Phú Nhuận</span>
+                                </div>
+                                <h3 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">Yên Tĩnh Hơn
+                                </h3>
+                                <p class="text-brand-muted mb-8 text-lg">106 Hồ Biểu Chánh, Phú Nhuận</p>
+                                <a href="tel:0378672713"
+                                    class="hidden lg:inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-dark text-white font-bold rounded-xl hover:bg-brand-gold transition duration-300 shadow-md">
+                                    ĐẶT PHÒNG PHÚ NHUẬN <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+
+                            <!-- Cột phải: Bảng giá -->
+                            <div class="lg:w-7/12 w-full">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                        <div class="font-bold text-brand-dark mb-1 text-lg">Combo Trú Ẩn (5h)</div>
+                                        <div class="text-xs text-brand-muted mb-3 font-medium">Khung giờ bất kỳ</div>
+                                        <div class="text-2xl font-bold text-brand-gold">Từ 269K <span
+                                                class="text-sm text-brand-muted font-normal">/ 2 Khách</span></div>
+                                    </div>
+                                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                        <div class="font-bold text-brand-dark mb-1 text-lg">Qua Đêm</div>
+                                        <div class="text-xs text-brand-muted mb-3 font-medium">Khung 20h - 9h sáng hôm
+                                            sau</div>
+                                        <div class="text-2xl font-bold text-brand-gold">Từ 379K <span
+                                                class="text-sm text-brand-muted font-normal">/ 2 Khách</span></div>
+                                    </div>
+                                    <div
+                                        class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm sm:col-span-2">
+                                        <div class="font-bold text-brand-dark mb-1 text-lg">Full Ngày</div>
+                                        <div class="text-xs text-brand-muted mb-3 font-medium">Khung 12h - 10h sáng hôm
+                                            sau</div>
+                                        <div class="text-2xl font-bold text-brand-gold">Từ 649K <span
+                                                class="text-sm text-brand-muted font-normal">/ 2 Khách</span></div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="bg-brand-goldLight/50 p-4 rounded-xl border border-brand-gold/20 flex gap-3">
+                                    <i data-lucide="info" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+                                    <p class="text-sm text-brand-dark leading-relaxed"><strong
+                                            class="text-brand-gold">Lưu ý:</strong> Cơ sở có phòng Standard (101) và
+                                        Superior (102, 103). Nhắn Morri để xem chi tiết nhé!</p>
+                                </div>
+                                <a href="tel:0378672713"
+                                    class="mt-6 lg:hidden w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-dark text-white font-bold rounded-xl hover:bg-brand-gold transition duration-300 shadow-md">
+                                    ĐẶT PHÒNG PHÚ NHUẬN <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lướt Phòng (Nằm hẳn xuống 1 dòng, Vibe GenZ) -->
+                    <div class="w-full overflow-hidden relative pt-6 border-t border-brand-border">
+                        <div class="flex items-center justify-between mb-6 px-2">
+                            <h4 class="font-bold text-brand-dark text-xl flex items-center gap-2">📸 Có 3 phòng xinh
+                                xỉu!</h4>
+                            <div
+                                class="text-sm font-bold text-brand-gold flex items-center gap-1 animate-pulse bg-brand-goldLight px-4 py-2 rounded-full">
+                                Vuốt ngang nha 👉
+                            </div>
+                        </div>
+
+                        <!-- Carousel Container -->
+                        <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-6 pb-8 pt-4 px-2">
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:rotate-1">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=2070&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 101">
+                                        <div
+                                            class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-brand-dark flex items-center gap-1 shadow-sm">
+                                            🌿 Cửa sổ lớn
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 101</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-bg text-brand-muted px-3 py-1.5 rounded-xl border border-gray-200">Standard</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:-rotate-2">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=2111&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 102">
+                                        <div
+                                            class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-brand-dark flex items-center gap-1 shadow-sm">
+                                            🛁 Bồn tắm
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 102</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-goldLight/40 text-brand-gold px-3 py-1.5 rounded-xl border border-brand-gold/20">Superior</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex-none w-[280px] snap-center group cursor-pointer">
+                                <div
+                                    class="bg-white p-3 rounded-[2rem] soft-shadow border-2 border-brand-border group-hover:border-brand-gold/40 transition-all duration-300 transform group-hover:-translate-y-3 group-hover:rotate-1">
+                                    <div class="h-60 rounded-3xl overflow-hidden relative mb-4">
+                                        <img src="https://images.unsplash.com/photo-1594498653385-d5172c532c00?q=80&w=1974&auto=format&fit=crop"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                            alt="Phòng 103">
+                                    </div>
+                                    <div class="px-4 pb-3">
+                                        <h5 class="font-bold text-brand-dark text-2xl mb-1">Phòng 103</h5>
+                                        <div class="flex items-center justify-between mt-3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider bg-brand-goldLight/40 text-brand-gold px-3 py-1.5 rounded-xl border border-brand-gold/20">Superior</span>
+                                            <span
+                                                class="text-sm text-brand-gold font-bold flex items-center gap-1 bg-brand-goldLight/50 px-3 py-1.5 rounded-xl">Xem
+                                                ảnh <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIỆN NGHI CHUNG -->
+            <div class="mt-8 bg-white rounded-3xl p-8 border border-brand-border soft-shadow">
+                <h3 class="font-bold text-brand-dark mb-6 text-center text-lg uppercase tracking-wider text-brand-gold">
+                    Tiện nghi có sẵn tại mọi phòng</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="tv" class="text-brand-dark w-5 h-5"></i>
+                        </div><span class="text-sm font-medium text-brand-dark">Máy chiếu Netflix</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="bath"
+                                class="text-brand-dark w-5 h-5"></i></div><span
+                            class="text-sm font-medium text-brand-dark">WC riêng nước nóng</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="bed-double"
+                                class="text-brand-dark w-5 h-5"></i></div><span
+                            class="text-sm font-medium text-brand-dark">Nệm cao su xịn xò</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="wind"
+                                class="text-brand-dark w-5 h-5"></i></div><span
+                            class="text-sm font-medium text-brand-dark">Máy lạnh & Máy sấy</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="droplets"
+                                class="text-brand-dark w-5 h-5"></i></div><span
+                            class="text-sm font-medium text-brand-dark">Máy xông tinh dầu</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="coffee"
+                                class="text-brand-dark w-5 h-5"></i></div><span
+                            class="text-sm font-medium text-brand-dark">Nước lọc & Bình đun</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="gamepad-2"
+                                class="text-brand-dark w-5 h-5"></i></div><span
+                            class="text-sm font-medium text-brand-dark">Board game đa dạng</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-bg rounded-lg"><i data-lucide="camera-off"
+                                class="text-brand-dark w-5 h-5"></i></div><span
+                            class="text-sm font-medium text-brand-dark">Check camera định kỳ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION FEEDBACK: KHÁCH HÀNG NÓI GÌ -->
+    <section class="py-24 bg-brand-goldLight/20 relative">
+        <!-- Đồ họa trang trí -->
+        <div class="absolute top-10 left-10 text-brand-goldLight opacity-50"><i data-lucide="quote"
+                class="w-32 h-32"></i></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span
+                    class="text-brand-gold font-bold tracking-widest uppercase text-sm mb-3 inline-block px-4 py-1 bg-white rounded-full soft-shadow">Feedback
+                    chân thực</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mt-4">Trạm Trú Ẩn Được <br
+                        class="hidden md:block"> Yêu Thích Nhất Sài Gòn 💖</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div
+                    class="bg-white p-8 rounded-[2rem] soft-shadow border border-brand-border hover:-translate-y-2 transition duration-300 relative group">
+                    <div class="flex gap-1 text-brand-gold mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star"
+                            class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i
+                            data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star"
+                            class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-brand-dark text-lg leading-relaxed mb-6 italic">"Phòng siêu thơm, nệm êm xỉu up xỉu
+                        down luôn á. Mình book 5h coi Netflix xả stress cực mượt. Giao diện self check-in nhanh gọn lẹ.
+                        Sẽ quay lại 100% nha!"</p>
+                    <div class="flex items-center gap-4 border-t border-gray-100 pt-6">
+                        <div
+                            class="w-12 h-12 rounded-full bg-brand-goldLight flex items-center justify-center text-brand-gold font-bold text-xl">
+                            M</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Minh Anh</h4>
+                            <p class="text-xs text-brand-muted">📍 Khách book tại cơ sở Bình Thạnh</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div
+                    class="bg-white p-8 rounded-[2rem] soft-shadow border border-brand-border hover:-translate-y-2 transition duration-300 relative group md:mt-8">
+                    <div class="flex gap-1 text-brand-gold mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star"
+                            class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i
+                            data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star"
+                            class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-brand-dark text-lg leading-relaxed mb-6 italic">"Ưng nhất cái khoản tự nhận phòng, tự
+                        do thoải mái không bị ngại ngùng gì hết. Home để sẵn nước lọc, xông tinh dầu xịn xò. 10 điểm
+                        không có nhưng!"</p>
+                    <div class="flex items-center gap-4 border-t border-gray-100 pt-6">
+                        <div
+                            class="w-12 h-12 rounded-full bg-brand-goldLight flex items-center justify-center text-brand-gold font-bold text-xl">
+                            H</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Hoàng Nam</h4>
+                            <p class="text-xs text-brand-muted">📍 Khách book tại cơ sở Phú Nhuận</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div
+                    class="bg-white p-8 rounded-[2rem] soft-shadow border border-brand-border hover:-translate-y-2 transition duration-300 relative group">
+                    <div class="flex gap-1 text-brand-gold mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star"
+                            class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i
+                            data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star"
+                            class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-brand-dark text-lg leading-relaxed mb-6 italic">"Mức giá quá là sinh viên cho một
+                        không gian đỉnh thế này luôn. Máy chiếu xịn rõ nét, WC thì sạch bong kin kít. Highly recommend
+                        mọi người tới chill nha."</p>
+                    <div class="flex items-center gap-4 border-t border-gray-100 pt-6">
+                        <div
+                            class="w-12 h-12 rounded-full bg-brand-goldLight flex items-center justify-center text-brand-gold font-bold text-xl">
+                            B</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Bảo Ngọc</h4>
+                            <p class="text-xs text-brand-muted">📍 Khách book tại cơ sở Bình Thạnh</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION FAQ: HỎI ĐÁP -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mb-4">Bạn Hỏi - Morri Đáp 💬</h2>
+                <p class="text-brand-muted text-lg">Những thắc mắc nhỏ được giải đáp nhanh gọn lẹ trước khi bạn tới
+                    Trạm.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Câu hỏi 1 -->
+                <details
+                    class="group bg-brand-bg rounded-2xl border border-brand-border [&_summary::-webkit-details-marker]:hidden open:bg-white open:soft-shadow transition-all duration-300">
+                    <summary
+                        class="flex items-center justify-between p-6 cursor-pointer font-bold text-brand-dark text-lg list-none">
+                        Self check-in (tự nhận phòng) là sao ta, có khó không?
+                        <span
+                            class="transition duration-300 group-open:-rotate-180 bg-brand-goldLight text-brand-gold rounded-full p-1">
+                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-brand-muted leading-relaxed border-t border-gray-100 pt-4 mt-2">
+                        Dễ cực kỳ luôn nha! Sau khi bạn thanh toán xong, Morri sẽ gửi bạn mã cửa (passcode) qua Zalo.
+                        Tới nơi bạn chỉ cần bấm tít tít là vào phòng luôn, <strong>không cần gặp lễ tân hay bất kỳ ai
+                            cả</strong>. Đảm bảo 100% riêng tư và bảo mật cho bạn nè.
+                    </div>
+                </details>
+
+                <!-- Câu hỏi 2 -->
+                <details
+                    class="group bg-brand-bg rounded-2xl border border-brand-border [&_summary::-webkit-details-marker]:hidden open:bg-white open:soft-shadow transition-all duration-300">
+                    <summary
+                        class="flex items-center justify-between p-6 cursor-pointer font-bold text-brand-dark text-lg list-none">
+                        Mình đến sớm hoặc muốn về trễ một chút thì tính sao?
+                        <span
+                            class="transition duration-300 group-open:-rotate-180 bg-brand-goldLight text-brand-gold rounded-full p-1">
+                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-brand-muted leading-relaxed border-t border-gray-100 pt-4 mt-2">
+                        Ở Morri linh động lắm! Nếu phát sinh thêm giờ, phụ thu chỉ <strong>60.000đ/giờ</strong> thôi ạ.
+                        Còn nếu bạn lỡ trễ xíu xiu tầm 10-15 phút thì cứ nhắn Morri một tiếng, tụi mình du di không tính
+                        phí đâu nha.
+                    </div>
+                </details>
+
+                <!-- Câu hỏi 3 -->
+                <details
+                    class="group bg-brand-bg rounded-2xl border border-brand-border [&_summary::-webkit-details-marker]:hidden open:bg-white open:soft-shadow transition-all duration-300">
+                    <summary
+                        class="flex items-center justify-between p-6 cursor-pointer font-bold text-brand-dark text-lg list-none">
+                        Đến Trạm trú ẩn thì có chỗ để xe an toàn không?
+                        <span
+                            class="transition duration-300 group-open:-rotate-180 bg-brand-goldLight text-brand-gold rounded-full p-1">
+                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-brand-muted leading-relaxed border-t border-gray-100 pt-4 mt-2">
+                        Dạ có chắc chắn rồi! Cả 2 cơ sở Bình Thạnh và Phú Nhuận đều có khu vực để xe riêng biệt ngay
+                        trong nhà / dưới trệt. Có camera an ninh 24/7 và hoàn toàn <strong>miễn phí</strong>, nên bạn cứ
+                        an tâm giao xe cho Morri nhé.
+                    </div>
+                </details>
+
+                <!-- Câu hỏi 4 -->
+                <details
+                    class="group bg-brand-bg rounded-2xl border border-brand-border [&_summary::-webkit-details-marker]:hidden open:bg-white open:soft-shadow transition-all duration-300">
+                    <summary
+                        class="flex items-center justify-between p-6 cursor-pointer font-bold text-brand-dark text-lg list-none">
+                        Mình tính rủ bạn tới coi phim, phòng cách âm tốt không á?
+                        <span
+                            class="transition duration-300 group-open:-rotate-180 bg-brand-goldLight text-brand-gold rounded-full p-1">
+                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-brand-muted leading-relaxed border-t border-gray-100 pt-4 mt-2">
+                        Yên tâm tuyệt đối nha! Tụi mình thiết kế phòng đề cao sự yên tĩnh nên cách âm rất ổn áp. Bạn cứ
+                        thoải mái đóng cửa, bật máy chiếu Netflix lên và "chill" hết nấc trong thế giới riêng của 2
+                        người thôi.
+                    </div>
+                </details>
+            </div>
+
+            <div class="text-center mt-10">
+                <p class="text-brand-muted text-sm mb-4">Bạn còn câu hỏi khác?</p>
+                <a href="tel:0378672713"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-goldLight text-brand-gold font-bold rounded-full hover:bg-brand-gold hover:text-white transition duration-300">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i> Nhắn tin hỏi Morri ngay
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: HƯỚNG DẪN ĐẶT PHÒNG -->
+    <section id="huong-dan" class="py-24 bg-brand-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mb-4">Quy trình Self Check-in</h2>
+                <p class="text-brand-muted text-lg">Đơn giản, nhanh chóng và không làm phiền không gian của bạn.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+                <!-- Connecting Line (Desktop only) -->
+                <div class="hidden md:block absolute top-12 left-[15%] right-[15%] h-[2px] bg-brand-border z-0"></div>
+
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div
+                        class="w-24 h-24 bg-white border-[4px] border-brand-bg rounded-full flex items-center justify-center mb-6 group-hover:border-brand-gold transition duration-300 text-brand-gold shadow-md">
+                        <i data-lucide="home" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Bước 1: Chọn trạm</h3>
+                    <p class="text-brand-muted leading-relaxed">Lựa chọn cơ sở Bình Thạnh / Phú Nhuận và gói giờ bạn
+                        muốn.</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div
+                        class="w-24 h-24 bg-white border-[4px] border-brand-bg rounded-full flex items-center justify-center mb-6 group-hover:border-brand-gold transition duration-300 text-brand-gold shadow-md">
+                        <i data-lucide="smartphone" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Bước 2: Thanh toán</h3>
+                    <p class="text-brand-muted leading-relaxed">Chuyển khoản. Nhận mã xác nhận và pass cửa qua Zalo.</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div
+                        class="w-24 h-24 bg-white border-[4px] border-brand-bg rounded-full flex items-center justify-center mb-6 group-hover:border-brand-gold transition duration-300 text-brand-gold shadow-md">
+                        <i data-lucide="key" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Bước 3: Tận hưởng</h3>
+                    <p class="text-brand-muted leading-relaxed">Đến nơi tự bấm pass vào cửa. Khóa trái lại và thư giãn
+                        thôi!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CHÂN TRANG (Footer) -->
+    <footer id="lien-he" class="bg-brand-dark pt-20 pb-10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-16 border-b border-gray-700 pb-12">
+
+                <!-- Brand -->
+                <div class="w-full md:w-1/2">
+                    <a href="#" class="font-serif text-4xl font-bold tracking-wider text-white mb-4 block">
+                        M<span class="italic font-normal text-gray-300">R</span><span class="text-brand-gold">.</span>
+                    </a>
+                    <p class="text-gray-400 leading-relaxed max-w-sm">Trạm trú ẩn riêng tư giữa lòng Sài Gòn. Nơi tôn
+                        trọng tuyệt đối không gian của bạn qua hệ thống Self check-in.</p>
+                </div>
+
+                <!-- Contact Uy Tín -->
+                <div class="w-full md:w-1/2 bg-gray-800/50 p-6 md:p-8 rounded-3xl border border-gray-700">
+                    <h4
+                        class="font-bold text-brand-gold text-lg mb-6 uppercase tracking-widest text-center md:text-left">
+                        Kết nối với Lễ Tân Online</h4>
+                    <div class="space-y-4">
+                        <a href="tel:0378672713"
+                            class="flex items-center gap-4 bg-gray-800 p-4 rounded-xl hover:bg-gray-700 transition group">
+                            <div
+                                class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center text-green-400 group-hover:scale-110 transition">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="block text-sm text-gray-400">Hotline Zalo hỗ trợ lấy mã phòng:</span>
+                                <span class="text-2xl font-bold text-white tracking-wide">0378 672 713</span>
+                            </div>
+                        </a>
+                        <a href="mailto:morrihomestayhcm@gmail.com"
+                            class="flex items-center gap-4 bg-gray-800 p-4 rounded-xl hover:bg-gray-700 transition group">
+                            <div
+                                class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400 group-hover:scale-110 transition">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="block text-sm text-gray-400">Email:</span>
+                                <span class="text-lg font-medium text-white">morrihomestayhcm@gmail.com</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>&copy; 2024 Morri Homestay. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition">Chính sách bảo mật</a>
+                    <a href="#" class="hover:text-white transition">Nội quy phòng</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons & Load External Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+
+</html>

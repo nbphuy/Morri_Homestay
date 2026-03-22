@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Trú Ẩn - Morri Homestay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Thư viện tạo QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/handbook.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: {
+                        brand: {
+                            bg: '#FAFAFA', card: '#FFFFFF', dark: '#27272A',
+                            gold: '#C49B55', goldLight: '#F5DBA7', border: '#E5E7EB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-bg text-brand-dark font-sans antialiased overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex justify-between items-center">
+            <a href="index.html"
+                class="flex items-center gap-2 text-brand-muted hover:text-brand-gold transition font-bold text-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Trang chủ
+            </a>
+            <span class="font-serif font-bold text-xl tracking-widest text-brand-gold">MORRI HANDBOOK</span>
+            <div class="w-10"></div> <!-- Spacer -->
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-12 px-4 text-center relative overflow-hidden bg-white border-b border-brand-border">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-5 pointer-events-none">
+            <div class="absolute inset-0 flex items-center justify-center font-black text-[15rem] serif italic">Morri
+            </div>
+        </div>
+        <div class="relative z-10">
+            <div
+                class="w-20 h-20 bg-brand-goldLight/30 rounded-3xl flex items-center justify-center text-brand-gold mx-auto mb-6 shadow-inner border border-brand-gold/20">
+                <i data-lucide="book-open" class="w-10 h-10"></i>
+            </div>
+            <h1 class="font-serif text-3xl md:text-4xl font-bold mb-4 uppercase tracking-wider">Cẩm Nang Trú Ẩn</h1>
+            <p class="text-brand-muted max-w-md mx-auto">Mọi thông tin bạn cần để tận hưởng trọn vẹn không gian tại
+                Morri Homestay.</p>
+        </div>
+    </section>
+
+    <!-- QR CODE PRINT SECTION -->
+    <section class="py-8 px-4 bg-brand-goldLight/20">
+        <div
+            class="max-w-2xl mx-auto bg-white rounded-[2rem] p-6 border-2 border-dashed border-brand-gold flex flex-col md:flex-row items-center gap-6 soft-shadow">
+            <div id="qrcode" class="bg-white p-2 rounded-xl border border-brand-border shadow-sm"></div>
+            <div class="text-center md:text-left">
+                <h3 class="font-bold text-lg text-brand-dark mb-1">Mã QR của Trạm</h3>
+                <p class="text-sm text-brand-muted mb-4">Bạn có thể in mã này và dán tại Home để khách tiện quét xem
+                    hướng dẫn nhé!</p>
+                <button onclick="window.print()"
+                    class="text-xs font-black uppercase tracking-widest bg-brand-gold text-white px-4 py-2 rounded-full hover:bg-brand-dark transition">In
+                    cẩm nang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT SECTION -->
+    <section class="py-12 px-4 max-w-3xl mx-auto">
+
+        <!-- LỜI NHẮN -->
+        <div
+            class="mb-12 text-center px-6 py-10 bg-white rounded-[2.5rem] border border-brand-gold/30 soft-shadow relative">
+            <div
+                class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-gold text-white px-6 py-1 rounded-full text-xs font-bold tracking-widest uppercase shadow-md">
+                Hi Morri-er!</div>
+            <i data-lucide="quote" class="w-10 h-10 text-brand-goldLight absolute top-6 left-6 opacity-50"></i>
+            <p class="text-lg italic text-brand-dark leading-relaxed">
+                "Chào mừng bạn đã đến với trạm trú ẩn của Morri. Hy vọng không gian tĩnh lặng và ấm cúng này sẽ giúp bạn
+                sạc đầy năng lượng sau những giờ làm việc mệt mỏi. Đừng ngại liên hệ Morri nếu cần hỗ trợ nhé!"
+            </p>
+        </div>
+
+        <!-- ACCORDION LIST -->
+        <div class="space-y-4">
+
+            <!-- Item 1: Hướng dẫn tới Home -->
+            <div class="accordion-item bg-white rounded-3xl border border-brand-border soft-shadow transition-all">
+                <button class="w-full p-6 flex justify-between items-center text-left focus:outline-none"
+                    onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-brand-bg rounded-xl flex items-center justify-center text-brand-gold">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <span class="font-bold text-brand-dark uppercase tracking-wide text-sm">Hướng dẫn tới
+                            Home</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="chevron-icon transition-transform text-brand-muted"></i>
+                </button>
+                <div class="accordion-content px-6 pb-6">
+                    <div class="pt-2 border-t border-brand-bg space-y-4 text-sm leading-relaxed">
+                        <p>📍 <strong>Cơ sở Phú Nhuận:</strong> 106 Hồ Biểu Chánh. Hẻm rộng, xe hơi vào được tận cửa.
+                        </p>
+                        <p>📍 <strong>Cơ sở Bình Thạnh:</strong> 193/9G Điện Biên Phủ. Nằm kế bên ĐH Hồng Bàng, khu vực
+                            sôi động và dễ tìm.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-brand-gold font-bold underline">Xem
+                            Google Maps tại đây</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: Mở cổng & Gửi xe -->
+            <div class="accordion-item bg-white rounded-3xl border border-brand-border soft-shadow transition-all">
+                <button class="w-full p-6 flex justify-between items-center text-left focus:outline-none"
+                    onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-brand-bg rounded-xl flex items-center justify-center text-brand-gold">
+                            <i data-lucide="key-round"></i>
+                        </div>
+                        <span class="font-bold text-brand-dark uppercase tracking-wide text-sm">Mở cổng & Gửi xe</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="chevron-icon transition-transform text-brand-muted"></i>
+                </button>
+                <div class="accordion-content px-6 pb-6">
+                    <div class="pt-2 border-t border-brand-bg space-y-4 text-sm leading-relaxed">
+                        <p class="text-brand-gold font-bold">⚠️ Lưu ý quan trọng khi mở cổng:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Vui lòng nhập đúng mã số đã được gửi qua Zalo.</li>
+                            <li>Đợi cổng mở hẳn mới di chuyển xe vào để tránh va chạm.</li>
+                            <li><strong>Gửi xe:</strong> Để xe gọn gàng vào khu vực để xe tại trệt, có camera an ninh
+                                24/7 bảo vệ.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: Quy định chung -->
+            <div class="accordion-item bg-white rounded-3xl border border-brand-border soft-shadow transition-all">
+                <button class="w-full p-6 flex justify-between items-center text-left focus:outline-none"
+                    onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-brand-bg rounded-xl flex items-center justify-center text-brand-gold">
+                            <i data-lucide="shield-alert"></i>
+                        </div>
+                        <span class="font-bold text-brand-dark uppercase tracking-wide text-sm">Quy định tại Home</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="chevron-icon transition-transform text-brand-muted"></i>
+                </button>
+                <div class="accordion-content px-6 pb-6">
+                    <div class="pt-2 border-t border-brand-bg space-y-3 text-sm leading-relaxed">
+                        <p>🚭 <strong>Không hút thuốc:</strong> Vui lòng không hút thuốc trong phòng để giữ không gian
+                            thơm tho.</p>
+                        <p>🤫 <strong>Giữ yên tĩnh:</strong> Không làm ồn sau 22h để tránh ảnh hưởng các phòng xung
+                            quanh.</p>
+                        <p>🐾 <strong>Thú cưng:</strong> Nhắn tin trước cho Morri nếu bạn mang theo "người bạn nhỏ" nhé.
+                        </p>
+                        <p>🚫 <strong>Chất cấm:</strong> Tuyệt đối không sử dụng chất cấm hoặc tổ chức đánh bài tại
+                            Home.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4: Check-in & Check-out -->
+            <div
+                class="accordion-item bg-brand-goldLight/10 rounded-3xl border border-brand-gold/30 soft-shadow transition-all">
+                <button class="w-full p-6 flex justify-between items-center text-left focus:outline-none"
+                    onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 bg-brand-gold text-white rounded-xl flex items-center justify-center shadow-lg">
+                            <i data-lucide="door-open"></i>
+                        </div>
+                        <span class="font-bold text-brand-dark uppercase tracking-wide text-sm">HD Check-in & Out</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="chevron-icon transition-transform text-brand-muted"></i>
+                </button>
+                <div class="accordion-content px-6 pb-6">
+                    <div class="pt-2 border-t border-brand-gold/20 space-y-4 text-sm">
+                        <div class="bg-white p-4 rounded-2xl border border-brand-border">
+                            <p class="font-bold text-brand-gold mb-2">👉 Check-in (100% Tự động):</p>
+                            <p>Nhận mật khẩu cửa qua Zalo -> Tự vào cổng -> Lên phòng -> Nhập pass phòng và tận hưởng.
+                            </p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-brand-border">
+                            <p class="font-bold text-brand-dark mb-2">🏁 Các bước khi Check-out:</p>
+                            <ul class="list-decimal pl-5 space-y-1">
+                                <li>Kiểm tra đồ đạc cá nhân (sạc điện thoại, tai nghe...).</li>
+                                <li><strong>Tắt Máy lạnh & Máy chiếu</strong> (Rất quan trọng giúp bảo vệ thiết bị).
+                                </li>
+                                <li>Đóng cửa phòng và cửa cổng khi rời đi.</li>
+                                <li>Nhắn Zalo cho Morri: "Phòng [Số phòng] đã check-out".</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5: Hướng dẫn Thiết bị -->
+            <div class="accordion-item bg-white rounded-3xl border border-brand-border soft-shadow transition-all">
+                <button class="w-full p-6 flex justify-between items-center text-left focus:outline-none"
+                    onclick="toggleAccordion(this)">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-brand-bg rounded-xl flex items-center justify-center text-brand-gold">
+                            <i data-lucide="tv"></i>
+                        </div>
+                        <span class="font-bold text-brand-dark uppercase tracking-wide text-sm">Dùng Máy Chiếu & Lò Vi
+                            Sóng</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="chevron-icon transition-transform text-brand-muted"></i>
+                </button>
+                <div class="accordion-content px-6 pb-6">
+                    <div class="pt-2 border-t border-brand-bg space-y-5 text-sm">
+                        <div>
+                            <p class="font-bold flex items-center gap-2 mb-2"><i data-lucide="monitor"
+                                    class="w-4 h-4 text-brand-gold"></i> Máy Chiếu Netflix:</p>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li>Bật nút nguồn trên máy hoặc Remote.</li>
+                                <li>Đợi máy load WiFi (Morri_Guest).</li>
+                                <li>Dùng Remote chọn App Netflix / YouTube đã đăng nhập sẵn tài khoản Premium.</li>
+                            </ol>
+                        </div>
+                        <div class="p-4 bg-brand-bg rounded-2xl border border-dashed border-brand-gold">
+                            <p class="font-bold flex items-center gap-2 mb-2"><i data-lucide="microwave"
+                                    class="w-4 h-4 text-brand-gold"></i> Lò Vi Sóng:</p>
+                            <p>Vui lòng <strong>không bỏ kim loại/giấy bạc</strong> vào lò. Sau khi hâm đồ ăn, hãy dùng
+                                khăn lau nhẹ nếu có dầu mỡ bắn ra nhé. Cảm ơn bạn!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div class="mt-16 bg-brand-dark text-white rounded-[3rem] p-8 md:p-12 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold opacity-10 blur-3xl"></div>
+            <h3 class="font-serif text-2xl font-bold mb-4">Cần trợ giúp ngay?</h3>
+            <p class="text-gray-400 mb-8 text-sm">Morri luôn túc trực 24/7 để hỗ trợ mọi vấn đề của bạn.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="tel:0378672713"
+                    class="px-8 py-3 bg-brand-gold text-white font-bold rounded-full hover:bg-amber-600 transition flex items-center justify-center gap-2">
+                    <i data-lucide="phone"></i> 0378 672 713
+                </a>
+                <a href="https://zalo.me/0378672713" target="_blank"
+                    class="px-8 py-3 bg-white text-brand-dark font-bold rounded-full hover:bg-gray-100 transition flex items-center justify-center gap-2">
+                    Nhắn qua Zalo
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+        class="py-10 text-center text-brand-muted text-xs uppercase tracking-widest border-t border-brand-border bg-white">
+        &copy; 2024 Morri Homestay Handbook
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/accordion.js"></script>
+    <script src="js/qrcode-init.js"></script>
+</body>
+
+</html>
