@@ -4,17 +4,22 @@
 
 @import "./main.css";
 
-/* Accordion styles */
+/* Accordion styles - Display as list (always open) */
 .accordion-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease-out;
+  max-height: none;
+  overflow: visible;
+  transition: none;
 }
 
 .accordion-item.active .accordion-content {
-  max-height: 1000px;
+  max-height: none;
 }
 
 .accordion-item.active .chevron-icon {
   transform: rotate(180deg);
+}
+
+/* Hide chevron icon for display list */
+.chevron-icon {
+  display: none;
 }
